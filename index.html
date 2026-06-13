@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04050d;--card:#080b14;--red:#ff4433;--orange:#ff7b00;
+  --blue:#1d9bf0;--green:#00c896;--purple:#a78bfa;
+  --gold:#fbbf24;--text:#dde6f4;--muted:#4a5568;--border:rgba(255,68,51,0.12)
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* TICKER */
+.ticker-wrap{background:#0d0000;border-bottom:1px solid rgba(255,68,51,0.3);padding:8px 0;overflow:hidden;position:relative}
+.ticker-wrap::before{content:'BREAKING';position:absolute;left:0;top:0;bottom:0;background:var(--red);color:#fff;font-size:9px;font-weight:900;letter-spacing:.12em;padding:0 12px;display:flex;align-items:center;z-index:2;white-space:nowrap}
+.ticker-inner{display:flex;animation:tick 35s linear infinite;white-space:nowrap;padding-left:120px}
+.ticker-inner:hover{animation-play-state:paused}
+.tick-item{font-size:12px;font-weight:600;color:#ff9080;padding:0 2rem;display:flex;align-items:center;gap:8px}
+.tick-dot{color:var(--red);font-size:16px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{position:relative;padding:5rem 2rem 3.5rem;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 140% 70% at 50% -20%,rgba(255,68,51,0.1) 0%,rgba(255,123,0,0.05) 40%,transparent 70%)}
+.scan-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.03) 0px,rgba(0,0,0,0.03) 1px,transparent 1px,transparent 2px);pointer-events:none}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:900;line-height:1.02;letter-spacing:-.04em;background:linear-gradient(135deg,#fff 10%,#ffc0b0 50%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.6rem}
+.hero-role{font-size:.95rem;color:var(--muted);margin-bottom:.5rem;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.hero-tagline{font-size:1.2rem;font-weight:500;color:#9baab8;max-width:660px;margin:0 auto 2rem;line-height:1.6}
+.hero-tagline em{color:var(--orange);font-style:normal}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:#6b7d8e;border-radius:6px;font-size:12px;font-weight:500;padding:4px 12px}
+.tc.red{border-color:rgba(255,68,51,0.35);color:var(--red);background:rgba(255,68,51,0.07)}
+.tc.blue{border-color:rgba(29,155,240,0.35);color:var(--blue);background:rgba(29,155,240,0.07)}
+.tc.green{border-color:rgba(0,200,150,0.35);color:var(--green);background:rgba(0,200,150,0.07)}
+.tc.gold{border-color:rgba(251,191,36,0.35);color:var(--gold);background:rgba(251,191,36,0.07)}
+
+/* STAT BAR */
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));background:#070a12;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:1.3rem .8rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sn{display:block;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+
+/* SECTIONS */
+.sec{padding:2.5rem 2rem;max-width:1100px;margin:0 auto}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:1.8rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,68,51,0.08)}
+.si{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.si-r{background:rgba(255,68,51,0.1)}
+.si-b{background:rgba(29,155,240,0.1)}
+.si-g{background:rgba(0,200,150,0.1)}
+.si-o{background:rgba(255,123,0,0.1)}
+.si-p{background:rgba(167,139,250,0.1)}
+.sh-title{font-size:1.15rem;font-weight:700;color:#fff}
+.sh-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.divider{height:1px;background:rgba(255,68,51,0.06)}
+
+/* SCOOP CARDS */
+.scoop{background:var(--card);border:1px solid rgba(255,68,51,0.2);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden;margin-bottom:14px}
+.scoop::before{content:'';position:absolute;top:-80px;right:-80px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,68,51,0.07),transparent 70%);pointer-events:none}
+.scoop-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.scoop-label{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+.scoop-pub{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.scoop h3{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px}
+.scoop p{font-size:13px;color:#5a6e80;line-height:1.65}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;color:#7a9db5}
+
+/* CARDS */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.3rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,123,0,0.3);transform:translateY(-2px)}
+.ct{position:absolute;top:0;left:0;right:0;height:2px}
+.ct-r{background:linear-gradient(90deg,var(--red),#c0392b)}
+.ct-b{background:linear-gradient(90deg,var(--blue),#1565c0)}
+.ct-g{background:linear-gradient(90deg,var(--green),#059669)}
+.ct-o{background:linear-gradient(90deg,var(--orange),#e65c00)}
+.ct-p{background:linear-gradient(90deg,var(--purple),#7c3aed)}
+.ct-gold{background:linear-gradient(90deg,var(--gold),#d97706)}
+.cpub{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.d{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.d-dl{background:var(--green)}.d-tb{background:var(--blue)}.d-ct{background:var(--orange)}
+.card h3{font-size:14px;font-weight:600;color:#dde6f4;line-height:1.4;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.cfoot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.ch-r{background:rgba(255,68,51,0.1);color:var(--red)}
+.ch-b{background:rgba(29,155,240,0.1);color:var(--blue)}
+.ch-g{background:rgba(0,200,150,0.1);color:var(--green)}
+.ch-o{background:rgba(255,123,0,0.1);color:var(--orange)}
+.ch-p{background:rgba(167,139,250,0.1);color:var(--purple)}
+.ch-gold{background:rgba(251,191,36,0.1);color:var(--gold)}
+.clink{font-size:11px;color:#2d3f50;text-decoration:none}
+.clink:hover{color:var(--orange)}
+
+/* SOURCING METHOD BOX */
+.method-box{background:linear-gradient(135deg,#080d1a,#06091a);border:1px solid rgba(29,155,240,0.2);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden;margin-bottom:14px}
+.method-box::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(29,155,240,0.06),transparent 70%)}
+.method-label{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.method-box h3{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px}
+.method-box p{font-size:13px;color:#5a6e80;line-height:1.65}
+.method-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.method-tag{display:flex;align-items:center;gap:5px;background:rgba(29,155,240,0.07);border:1px solid rgba(29,155,240,0.18);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;color:#60a5fa}
+
+/* TWEET STYLE CARD */
+.tweet-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.2rem;position:relative}
+.tweet-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tweet-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--red));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.tweet-name{font-size:13px;font-weight:700;color:#fff}
+.tweet-handle{font-size:12px;color:var(--muted)}
+.tweet-x{margin-left:auto;color:var(--muted);font-size:14px}
+.tweet-body{font-size:13px;color:#9baab8;line-height:1.55;margin-bottom:10px}
+.tweet-body strong{color:#fff}
+.tweet-time{font-size:11px;color:var(--muted);margin-bottom:10px}
+.tweet-stats{display:flex;gap:16px;font-size:12px;color:var(--muted);padding-top:10px;border-top:1px solid rgba(255,255,255,0.05)}
+.tweet-stat{display:flex;align-items:center;gap:4px}
+
+/* HIGHLIGHTS */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:1.5rem}
+.hl{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:1.2rem;display:flex;gap:12px}
+.chk{width:26px;height:26px;border-radius:6px;background:rgba(255,68,51,0.1);border:1px solid rgba(255,68,51,0.2);color:var(--red);font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.hl h4{font-size:13px;font-weight:600;color:#dde6f4;margin-bottom:4px}
+.hl p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* CLOSE */
+.close{max-width:740px;margin:3rem auto;padding:2.5rem;background:linear-gradient(135deg,#0d0508,#0a0410);border:1px solid rgba(255,68,51,0.2);border-radius:16px;text-align:center;position:relative;overflow:hidden}
+.close::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,68,51,0.06),transparent 70%)}
+.close h2{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:.8rem}
+.close p{font-size:.95rem;color:#5a6e80;line-height:1.7;margin-bottom:1.5rem}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,68,51,0.07);border:1px solid rgba(255,68,51,0.2);color:#ff9080;border-radius:6px;font-size:12px;font-weight:600;padding:3px 10px}
+
+/* FOOTER */
+.footer{background:#030408;border-top:1px solid var(--border);padding:3rem 2rem;text-align:center}
+.fn{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:4px}
+.fr{font-size:13px;color:#2d3f50;margin-bottom:2rem}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;padding:13px 30px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;margin-bottom:2rem;transition:opacity .2s}
+.cta:hover{opacity:.85}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.5rem}
+.cbtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:#6b7d8e;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s}
+.cbtn:hover{border-color:rgba(255,123,0,0.4);color:var(--orange)}
+.cbtn.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.pub-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.pub-links a{font-size:12px;color:#2d3f50;text-decoration:none}
+.pub-links a:hover{color:var(--orange)}
+a{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+
+<!-- BREAKING NEWS TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="tick-item"><span class="tick-dot">◆</span> EXCLUSIVE: Binance executives detained in Nigeria — terrorists and kidnappers used the platform, minister confirms</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Stake.com co-founder speaks to DL News after $41M hack across Ethereum, BNB, and Polygon</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> LUNA EARLY WARNING: Ecosystem may be structurally fragile — published two weeks before the $40B collapse</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Korean startup Uprise lost 99% of client funds shorting Luna — $20M gone in the bounce</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Hector Network Discord goes dark — $51M in salaries, investors left with $9.3M</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> DAO raiders accuse Hector Network of slow-rugging as treasury bleeds</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> DeepSeek memecoins flood the market — scammers launch scores of tokens within hours</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Memecoin market haemorrhages $46B since Trump took office</span>
+    <!-- repeat for seamless loop -->
+    <span class="tick-item"><span class="tick-dot">◆</span> EXCLUSIVE: Binance executives detained in Nigeria — terrorists and kidnappers used the platform, minister confirms</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Stake.com co-founder speaks to DL News after $41M hack across Ethereum, BNB, and Polygon</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> LUNA EARLY WARNING: Ecosystem may be structurally fragile — published two weeks before the $40B collapse</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Korean startup Uprise lost 99% of client funds shorting Luna — $20M gone in the bounce</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Hector Network Discord goes dark — $51M in salaries, investors left with $9.3M</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> DAO raiders accuse Hector Network of slow-rugging as treasury bleeds</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> DeepSeek memecoins flood the market — scammers launch scores of tokens within hours</span>
+    <span class="tick-item"><span class="tick-dot">◆</span> Memecoin market haemorrhages $46B since Trump took office</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="scan-lines"></div>
+  <h1>Osato Avan-Nomayo</h1>
+  <p class="hero-role">@OsatoNomayo · Breaking News · Crypto Twitter Native · DAO Sleuth · Web3 Culture</p>
+  <p class="hero-tagline">He broke the Binance Nigeria arrest story. He was inside DAO Discords before the rage quits. He spotted the Luna collapse <em>two weeks early</em>. He interviews pseudonymous CT traders and government ministers in the same week.</p>
+  <div class="tag-cloud">
+    <span class="tc red">🚨 Breaking News Machine</span>
+    <span class="tc blue">🐦 Crypto Twitter Native</span>
+    <span class="tc green">⛓️ On-chain Alpha Sourcing</span>
+    <span class="tc gold">💬 Discord Embedded</span>
+    <span class="tc red">📣 Exclusive Interviews</span>
+    <span class="tc blue">🦇 Governance Forum Sleuth</span>
+    <span class="tc green">🎰 Memecoins · NFTs · Degens</span>
+    <span class="tc gold">🔥 DAO Drama · Scandals · Sagas</span>
+    <span class="tc">✍️ 7 yrs Journalism</span>
+    <span class="tc">🌍 10 yrs Web3</span>
+    <span class="tc">🃏 Poker + Scrabble + Crypto</span>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="statbar">
+  <div class="stat"><span class="sn">3,000+</span><span class="sl">Articles Published</span></div>
+  <div class="stat"><span class="sn">#1</span><span class="sl">Binance Nigeria Beat</span></div>
+  <div class="stat"><span class="sn">2wks</span><span class="sl">Luna Warning Early</span></div>
+  <div class="stat"><span class="sn">2</span><span class="sl">Top-5 Block Stories</span></div>
+  <div class="stat"><span class="sn">24/7</span><span class="sl">Market Monitor</span></div>
+  <div class="stat"><span class="sn">10+</span><span class="sl">DAOs Reported Inside</span></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HEADLINE SCOOPS -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-r">🚨</div>
+    <div>
+      <div class="sh-title">Headline Scoops — Stories Nobody Else Had First</div>
+      <div class="sh-sub">The arrests. The hack. The collapse warning. He was first on all of them.</div>
+    </div>
+  </div>
+
+  <div class="scoop" style="margin-bottom:14px">
+    <div class="scoop-meta">
+      <div class="live-dot"></div>
+      <span class="scoop-label">World Exclusive · Global Pickup</span>
+      <span class="scoop-pub">DL News · 2024</span>
+    </div>
+    <h3>Binance executives arrested in Nigeria. Osato broke it to the world.</h3>
+    <p>Two senior Binance executives — Tigran Gambaryan and Nadeem Anjarwalla — were detained by Nigerian state security. Osato was first to name both men and detail the charges. He then secured an exclusive sit-down with Nigeria's Minister of Information, who told him on record that terrorists and kidnappers had been funnelling money through Binance. He followed every subsequent development: Anjarwalla's Ramadan escape using a hidden Kenyan passport, the Interpol red notice, Gambaryan's health crisis in custody, and Nigeria's extraordinary $81 billion penalty demand. No other journalist owned this story the way Osato did — from first break to full legal saga.</p>
+    <div class="badge-row">
+      <span class="badge" style="color:var(--red);border-color:rgba(255,68,51,0.2)">📡 Broke globally first</span>
+      <span class="badge" style="color:var(--red);border-color:rgba(255,68,51,0.2)">🎙️ Exclusive minister interview</span>
+      <span class="badge" style="color:var(--red);border-color:rgba(255,68,51,0.2)">🌍 Yahoo Finance syndicated</span>
+      <span class="badge" style="color:var(--red);border-color:rgba(255,68,51,0.2)">🔎 14+ months of follow-ups</span>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="scoop" style="margin-bottom:0;border-color:rgba(29,155,240,0.2)">
+      <div class="scoop-meta">
+        <span class="scoop-label" style="color:var(--blue)">Exclusive Co-founder Quote</span>
+        <span class="scoop-pub">DL News · 2024</span>
+      </div>
+      <h3>Stake.com $41M hack. He got the co-founder on record while the story was still live.</h3>
+      <p>While most outlets were still piecing together what happened, Osato had already reached Edward Craven. The Stake.com co-founder told him the private keys had not been compromised — it was the transaction-authorisation layer. Osato reported the technical details across Ethereum, BNB Chain, and Polygon the same day. Getting a senior executive on record during an active security incident is not something most journalists can do. He had the source, the story, and the technical context ready before the evening.</p>
+      <div class="badge-row">
+        <span class="badge" style="color:var(--blue);border-color:rgba(29,155,240,0.2)">💬 Co-founder quoted directly</span>
+        <span class="badge" style="color:var(--blue);border-color:rgba(29,155,240,0.2)">⚡ Same-day publication</span>
+        <span class="badge" style="color:var(--blue);border-color:rgba(29,155,240,0.2)">🔗 3 chains documented</span>
+      </div>
+    </div>
+
+    <div class="scoop" style="margin-bottom:0;border-color:rgba(0,200,150,0.2)">
+      <div class="scoop-meta">
+        <span class="scoop-label" style="color:var(--green)">Early Warning · Top-5 Story</span>
+        <span class="scoop-pub">The Block · 2022</span>
+      </div>
+      <h3>Terra Luna collapse warning — two weeks before the $40B algorithmic stablecoin implosion.</h3>
+      <p>Osato was tracking Crypto Twitter, governance forums, and on-chain data when he published a story flagging that the Terra ecosystem looked structurally fragile. Fourteen days later, $40 billion in value was gone. The article became one of The Block's five most-read stories ever. It was the story that made his reputation — and it came from being chronically online and knowing where to look.</p>
+      <div class="badge-row">
+        <span class="badge" style="color:var(--green);border-color:rgba(0,200,150,0.2)">🏆 Top-5 Block all-time</span>
+        <span class="badge" style="color:var(--green);border-color:rgba(0,200,150,0.2)">📡 Sourced from CT signal</span>
+        <span class="badge" style="color:var(--green);border-color:rgba(0,200,150,0.2)">2 weeks before collapse</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOURCING METHOD -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-b">🔭</div>
+    <div>
+      <div class="sh-title">How He Actually Gets Stories</div>
+      <div class="sh-sub">DL News published a feature about his sourcing method. It tells you everything you need to know.</div>
+    </div>
+  </div>
+
+  <div class="method-box">
+    <div class="method-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Feature Profile · DL News · "How Our DeFi Reporter Keeps His Finger on the Pulse of DAOs"
+    </div>
+    <h3>His editors wrote a feature about how he works. That is not something that happens to average journalists.</h3>
+    <p>DL News published a profile of Osato's sourcing methodology because it was unusual enough to be newsworthy in itself. He monitors governance forums across every major DAO daily, treating them the same way a political reporter would treat committee hearing transcripts. He follows the official Discord servers and the community alternatives that spring up when teams censor the official ones. He was doing this before most crypto journalists had heard of Discord. "Crypto news reporting in 2018 and 2019 was very evangelical," he told DL News. "When crypto native people realised that it was important to get the facts, they wanted their reporters to specialise." He went further than anyone else. An editor first pointed him toward DAO governance, and he went so deep that his newsroom published a guide to how he does it. That is what chronically online looks like in practice.</p>
+    <div class="method-strip">
+      <span class="method-tag">📋 Governance forum daily monitoring</span>
+      <span class="method-tag">💬 Discord server embeds</span>
+      <span class="method-tag">🐦 Crypto Twitter alpha scanning</span>
+      <span class="method-tag">⛓️ On-chain data primary sourcing</span>
+      <span class="method-tag">📡 Anonymous source protection</span>
+    </div>
+    <div style="margin-top:12px"><a href="https://www.dlnews.com/articles/defi/how-our-defi-reporter-keeps-his-finger-on-the-pulse-of-daos/" target="_blank" class="clink" style="color:var(--blue);font-size:12px">Read the feature ↗</a></div>
+  </div>
+
+  <!-- Tweet-style sourcing examples -->
+  <div class="g3" style="margin-top:14px">
+    <div class="tweet-card">
+      <div class="ct ct-b"></div>
+      <div class="tweet-header">
+        <div class="tweet-avatar">O</div>
+        <div>
+          <div class="tweet-name">Osato Avan-Nomayo</div>
+          <div class="tweet-handle">@OsatoNomayo</div>
+        </div>
+        <div class="tweet-x">𝕏</div>
+      </div>
+      <div class="tweet-body">Tracking pseudonymous Crypto Twitter trader <strong>GCR</strong> — who made a public bet with Do Kwon himself that Luna would fall below $88. Sourced the interview. Published it at The Block. Luna was at $85 a week later.
+      </div>
+      <div class="tweet-time">The Block · May 2022 · "Trader doubles down on $10M bet against Do Kwon"</div>
+      <div class="tweet-stats">
+        <span class="tweet-stat">🐦 CT sourced</span>
+        <span class="tweet-stat">🎙️ Pseudonymous interview</span>
+        <span class="tweet-stat">📡 Alpha confirmed</span>
+      </div>
+    </div>
+    <div class="tweet-card">
+      <div class="ct ct-p"></div>
+      <div class="tweet-header">
+        <div class="tweet-avatar" style="background:linear-gradient(135deg,var(--purple),#4c1d95)">O</div>
+        <div>
+          <div class="tweet-name">Osato Avan-Nomayo</div>
+          <div class="tweet-handle">@OsatoNomayo</div>
+        </div>
+        <div class="tweet-x">𝕏</div>
+      </div>
+      <div class="tweet-body">Hector Network has shut down its official Discord. The <strong>community has set up a parallel one</strong>. I am already in it. Investors are speaking anonymously. The team has taken $51M in salaries. There is $9.3M left.
+      </div>
+      <div class="tweet-time">DL News · 2023 · "Hector Network Discord goes dark"</div>
+      <div class="tweet-stats">
+        <span class="tweet-stat">💬 Discord embedded</span>
+        <span class="tweet-stat">🕵️ Anonymous sourcing</span>
+        <span class="tweet-stat">🔥 DAO drama</span>
+      </div>
+    </div>
+    <div class="tweet-card">
+      <div class="ct ct-g"></div>
+      <div class="tweet-header">
+        <div class="tweet-avatar" style="background:linear-gradient(135deg,var(--green),#065f46)">O</div>
+        <div>
+          <div class="tweet-name">Osato Avan-Nomayo</div>
+          <div class="tweet-handle">@OsatoNomayo</div>
+        </div>
+        <div class="tweet-x">𝕏</div>
+      </div>
+      <div class="tweet-body">Balancer's attacker is <strong>still active</strong>. Monitoring their wallet in real time. They are now targeting forks. 27 protocols at risk. Publishing before the market has fully grasped the scope.
+      </div>
+      <div class="tweet-time">DL News · 2025 · "Balancer $128M exploit, attacker still spawning contracts"</div>
+      <div class="tweet-stats">
+        <span class="tweet-stat">⛓️ Live on-chain watch</span>
+        <span class="tweet-stat">⚡ Real-time reporting</span>
+        <span class="tweet-stat">🚨 Market warning</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- LUNA SAGA + SOUTH KOREAN DRAMA -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-r">🌕</div>
+    <div>
+      <div class="sh-title">The Luna Saga — Inside the Biggest Crypto Collapse</div>
+      <div class="sh-sub">From the early warning to the Korean startup that lost everything, he covered every angle.</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct ct-r"></div>
+      <div class="cpub"><span class="d d-tb"></span> The Block · May 2022</div>
+      <h3>GCR doubled down on a $10M Luna short after betting Do Kwon himself it would fall below $88</h3>
+      <p>Osato tracked down the pseudonymous Crypto Twitter trader GCR after they publicly wagered against Do Kwon on X. He secured the interview and published GCR's reasoning — that competing algorithmic stablecoins would undercut Luna. Three days later, the death spiral began. He got the alpha call on record before it paid off.</p>
+      <div class="cfoot"><span class="chip ch-r">CT Sourced · Pseudonymous Interview</span><a href="https://www.theblock.co/post/145739/trader-doubles-down-on-10-million-bet-against-do-kwon-by-shorting-luna" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-gold"></div>
+      <div class="cpub"><span class="d d-tb"></span> The Block · July 2022</div>
+      <h3>Korean AI trading startup Uprise lost 99% of client funds — $20M gone shorting Luna on the bounce</h3>
+      <p>Uprise billed itself as an AI-powered crypto trading platform. During the Luna crash, it was short on futures — a winning position on paper. But the violent dead-cat bounces liquidated the positions before the final collapse. They lost $20 million: nearly every dollar their clients had given them. Osato had the story from Seoul Economic Daily and published it within hours. This is what scanning every source looks like at 9am.</p>
+      <div class="cfoot"><span class="chip ch-gold">Korean Startup · 99% Loss · $20M</span><a href="https://www.theblock.co/post/156031/uprise-lost-99-of-client-funds-while-shorting-luna-during-its-price-crash" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-o"></div>
+      <div class="cpub"><span class="d d-tb"></span> The Block · May 2022</div>
+      <h3>Korean exchanges issue warnings as Luna spirals — Osato was reporting it as it happened</h3>
+      <p>As Luna lost its peg, Osato was filing from the front. He covered the Korean exchange warnings, the regulator statements, and the investor panic in real time — all sourced from Korean financial press, on-chain data, and his Crypto Twitter monitoring. He did not wait for press releases.</p>
+      <div class="cfoot"><span class="chip ch-o">Live Coverage · Korean Markets</span><a href="https://www.theblock.co/post/146253/korean-crypto-exchanges-issue-warnings-about-trading-luna" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DAO DRAMA -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-p">🏛️</div>
+    <div>
+      <div class="sh-title">DAO Drama — Embedded in the Discord, First With the Story</div>
+      <div class="sh-sub">Rage quits, treasury wars, slow rugs, and governance coups. He was inside all of them.</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2023</div>
+      <h3>Hector Network Discord goes dark. The community builds a parallel one. He was already in it.</h3>
+      <p>After Hector Network shut down its official Discord to silence critics, the community built a new one. Osato was inside the unofficial server, sourcing anonymous quotes from investors who said the team had collected $51M in salaries while delivering nothing. By the time any other journalist knew this story existed, he had already published it.</p>
+      <div class="cfoot"><span class="chip ch-p">Discord Embedded · $51M Salaries</span><a href="https://www.dlnews.com/articles/defi/hector-network-shuts-down-discord-server/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · June 2023</div>
+      <h3>DAO raiders accuse Hector Network of slow-rugging investors as $100M treasury dwindles to almost nothing</h3>
+      <p>Inside the governance forum, investors were calling it a slow rug. The team had suppressed forum posts and imposed restrictions on who could vote. Osato had been monitoring the forum for weeks, collecting quotes from pseudonymous members with names like Jintu who described the team's "sheer incompetence and greed." He got both sides — the raiders and the team — in the same story.</p>
+      <div class="cfoot"><span class="chip ch-p">Governance Forum · Slow Rug</span><a href="https://www.dlnews.com/articles/defi/rebel-investors-say-hector-network-is-slow-rugging-them/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2023</div>
+      <h3>Why rage quitting became the defining DeFi trend of the cycle — an explainer with every major case</h3>
+      <p>Osato wrote the definitive explainer on the rage quit wave, covering Rook DAO ($20M settlement), Fei Protocol ($220M liquidation), Hector Network, Parrot Finance, Aragon, and Concave Finance. He explained the mechanics, the activist investor playbook, and how DeFi founders learned to fight back. This is culture and governance writing at its best: rooted in access, informed by weeks of forum watching.</p>
+      <div class="cfoot"><span class="chip ch-p">DeFi Culture · Governance · Rage Quits</span><a href="https://www.dlnews.com/articles/defi/what-is-rage-quitting-and-why-has-it-become-so-popular/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2023</div>
+      <h3>Aragon DAO: $160M treasury, no updates, and a community running out of patience</h3>
+      <p>After months of silence from the Aragon Association on the status of its $160M treasury, Osato was inside the governance forum watching community members describe being promised updates that never came. He quoted members directly and held the Association to account. This is the kind of story that only happens when a reporter has alerts set up and forums bookmarked.</p>
+      <div class="cfoot"><span class="chip ch-p">DAO · Treasury · Governance</span><a href="https://www.dlnews.com/articles/defi/aragon-dao-members-frustrated-over-lack-of-updates/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2023</div>
+      <h3>Concave Finance $2M payout marred by a "horrible and stupid" smart contract flaw — DAO activists strike again</h3>
+      <p>DAO activists had been raiding Concave for months, targeting the gap between its token price and treasury value. When the protocol finally moved to pay out, a smart contract bug botched the process. Osato had sources on both sides: the activist Robster ("DAO raiders are looking for an edge in the game") and the team member Adonaieth blaming "poor code and poor communication."</p>
+      <div class="cfoot"><span class="chip ch-p">DAO Raiders · Smart Contract Flaw</span><a href="https://www.dlnews.com/articles/defi/concave-finance-settles-with-dao-raiders-with-2-million-usd/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-p"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2024</div>
+      <h3>Hector Network legal saga: lawsuit in the US, a Caribbean court receiver, and investors still waiting for $9.3M</h3>
+      <p>He followed the Hector Network story from Discord drama all the way to Caribbean court proceedings. A group called Newton AC/DC LP filed suit in the US. The Eastern Caribbean Supreme Court appointed receivers. And Osato was still quoting Discord members citing conflicts of interest in the process. No other journalist stayed with this story as long.</p>
+      <div class="cfoot"><span class="chip ch-p">Legal Saga · Court · Discord</span><a href="https://www.dlnews.com/articles/defi/hector-network-liquidation-stalled-over-new-us-lawsuit/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MEMECOINS NFTs DEGENS -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-o">🎰</div>
+    <div>
+      <div class="sh-title">Memecoins, NFTs, and the Degen Economy</div>
+      <div class="sh-sub">He covers the chaos of crypto culture as seriously as he covers regulatory hearings.</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct ct-o"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Nov 2024</div>
+      <h3>Surging memecoins on the verge of a supercycle — Ponke, Dogecoin, Pepe, Shiba Inu and institutional money moving in</h3>
+      <p>Osato spoke to Ponke's team, index providers, and market watchers to map the incoming memecoin wave. He drew the comparison to the NFT supercycle of the previous bull run and identified the moment when institutional money was beginning to look at meme tokens seriously. He did not dismiss the culture. He reported it.</p>
+      <div class="cfoot"><span class="chip ch-o">Memecoins · Culture · Supercycle</span><a href="https://www.dlnews.com/articles/markets/why-surging-memecoins-are-on-the-verge-of-a-supercycle/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-o"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Jan 2025</div>
+      <h3>DeepSeek memecoins flood the market within hours of the AI news breaking — scammers move fast</h3>
+      <p>Within hours of DeepSeek going viral and shaking US markets, scammers had already launched scores of DeepSeek-branded memecoins. Osato was watching the launches in real time and published fast enough to catch the peak of the chaos. This is 24/7 monitoring in practice.</p>
+      <div class="cfoot"><span class="chip ch-o">Breaking · Memecoins · Scam Alert</span><a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="clink">Portfolio ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-r"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2025</div>
+      <h3>Memecoins haemorrhage $46B since Trump took office — the post-inauguration crash nobody predicted the scale of</h3>
+      <p>The narrative was that Trump's crypto-friendly stance would send memecoins to the moon. Instead, they bled $46 billion in market value. Osato tracked the sentiment shift on Crypto Twitter and in on-chain data, and published the story of the collapse clearly and without hype.</p>
+      <div class="cfoot"><span class="chip ch-r">Market Crash · $46B · Culture</span><a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="clink">Portfolio ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-b"></div>
+      <div class="cpub"><span class="d d-tb"></span> The Block · Nov 2021</div>
+      <h3>Enjin's $100M Efinity Metaverse Fund — NFT ecosystem economics at the height of the supercycle</h3>
+      <p>Reported at the peak of the NFT boom, when Crypto Twitter was obsessed with jpegs. Osato understood why the Enjin fund mattered beyond the headline number: gaming NFTs were the first experiment in blockchain-native ownership, and the fund was a bet on that experiment scaling.</p>
+      <div class="cfoot"><span class="chip ch-b">NFTs · Gaming · $100M</span><a href="https://www.theblock.co/amp/post/123271/enjin-floats-100m-efinity-metaverse-fund-to-boost-nft-marketplace" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-gold"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · 2025</div>
+      <h3>Jupiter DAO gives Meow a bigger stake after the memecoin collapse rattled investor confidence</h3>
+      <p>After the memecoin market imploded, Jupiter's governance community voted to give its pseudonymous founder Meow a bigger ownership stake and a five-year token lockup as a show of confidence. Osato covered the vote, the reasoning, and what it signals about how DeFi projects manage community trust during downturns.</p>
+      <div class="cfoot"><span class="chip ch-gold">DAO · Governance · Post-crash</span><a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="clink">Portfolio ↗</a></div>
+    </div>
+    <div class="card">
+      <div class="ct ct-b"></div>
+      <div class="cpub"><span class="d d-tb"></span> The Block · Oct 2022</div>
+      <h3>Formfunction shutters one year after raising $4.7M — the post-NFT bust casualty nobody wanted to cover</h3>
+      <p>After the NFT market imploded, most journalists moved on. Osato covered the post-mortem: what it looks like when a well-funded Solana NFT platform closes because the culture moves faster than the product. It is the kind of story that requires understanding the full lifecycle of a Web3 project, not just the launch.</p>
+      <div class="cfoot"><span class="chip ch-b">NFT Post-bust · Solana · $4.7M</span><a href="https://www.theblock.co/post/220792/solana-based-nft-website-formfunction-to-shut-down-on-march-29" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HIGHLIGHTS -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-g">✅</div>
+    <div>
+      <div class="sh-title">Highlights</div>
+      <div class="sh-sub">What makes him the right hire for a breaking-news, Crypto Twitter-native role.</div>
+    </div>
+  </div>
+  <div class="hl-grid">
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He breaks stories, not just covers them</h4>
+        <p>Binance Nigeria arrests. Luna collapse warning two weeks early. He is the journalist other outlets cite when they catch up.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He has sources others cannot reach</h4>
+        <p>Government ministers. Pseudonymous CT traders. Anonymous Discord members. Co-founders during active hacks. The range of who will talk to him is unusual.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He monitors governance forums as a day job</h4>
+        <p>His newsroom published a feature about his sourcing method because it was distinctive enough to be worth writing about. He was doing Discord embeds before it was standard practice.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He understands Web3 culture from the inside</h4>
+        <p>Memecoins, rage quits, DAO raids, NFT supercycles, slow rugs. He writes about all of it with the accuracy of someone who has lived through every narrative cycle since 2016.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He publishes fast and accurately</h4>
+        <p>Real-time Balancer tracking. DeepSeek memecoins within hours. Stake.com co-founder quoted the same day as the hack. Speed without errors is rare. He has both.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He is chronically online by nature</h4>
+        <p>He plays poker. He competes at Scrabble. He tracks crypto governance forums every morning. The 24/7 chaos of crypto markets is not a burden for him. It is how he lives.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSE -->
+<div class="close" style="margin:3rem 2rem">
+  <h2>You asked for a breaking-news machine. Here is his portfolio.</h2>
+  <p>He broke the biggest crypto regulatory story of 2024 from inside Nigeria. He warned about Luna two weeks before it crashed. He sat inside the Discord servers other journalists did not know existed. He interviewed pseudonymous traders on Crypto Twitter and government ministers in the same week. He knows who ZachXBT is, what a rage quit means, and how to track an attacker wallet in real time. This is what chronically online looks like when it produces journalism.</p>
+  <div class="tag-wrap">
+    <span class="ctag">Breaking News ✓</span>
+    <span class="ctag">Crypto Twitter Native ✓</span>
+    <span class="ctag">Discord Embedded ✓</span>
+    <span class="ctag">Governance Forum Sleuth ✓</span>
+    <span class="ctag">Memecoins ✓</span>
+    <span class="ctag">NFTs ✓</span>
+    <span class="ctag">DAO Culture ✓</span>
+    <span class="ctag">Fast + Accurate ✓</span>
+    <span class="ctag">24/7 Monitoring ✓</span>
+    <span class="ctag">Exclusive Sources ✓</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fn">Osato Avan-Nomayo</div>
+  <div class="fr">DeFi Correspondent · DL News &nbsp;|&nbsp; @OsatoNomayo · formerly The Block · CoinTelegraph · BeInCrypto</div>
+  <a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Full Portfolio on Muckrack
+  </a>
+  <div class="contacts">
+    <a href="tel:+2348111571785" class="cbtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.55 3.18 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.7a16 16 0 0 0 6.4 6.4l1.06-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +234 811 157 1785
+    </a>
+    <a href="mailto:sato.nomayo@gmail.com" class="cbtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      sato.nomayo@gmail.com
+    </a>
+    <a href="http://www.linkedin.com/in/osato-avan-nomayo-a6308b171" target="_blank" class="cbtn li">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="pub-links">
+    <a href="https://www.dlnews.com/authors/Osato-Avan-Nomayo/" target="_blank">DL News ↗</a>
+    <a href="https://www.theblock.co/author/osato-avan-nomayo" target="_blank">The Block ↗</a>
+    <a href="https://x.com/OsatoNomayo" target="_blank">@OsatoNomayo ↗</a>
+    <a href="https://cointelegraph.com/authors/osato-avan-nomayo" target="_blank">CoinTelegraph ↗</a>
+  </div>
+</div>
+</body>
+</html>
